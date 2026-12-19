@@ -1,0 +1,34 @@
+{
+  "mode": "auto",
+  "killers": 1,
+  "day_ticks": 100,
+  "night_ticks": 100,
+  "vote_seconds": 15,
+  "timeout_ms": 250,
+  "players": [
+    {
+      "name": "Alpha",
+      "cmd": [
+        "./bot.exe"
+      ]
+    },
+    {
+      "name": "Bravo",
+      "cmd": [
+        "python",
+        "bot.py"
+      ]
+    },
+    {
+      "name": "Charlie",
+      "cmd": [
+        "python",
+        "bot.py"
+      ]
+    }
+  ],
+  "reaction_ms": 200,
+  "vision": "split",
+  "hold_ms": 200,
+  "stride": 2
+}
