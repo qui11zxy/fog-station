@@ -1,0 +1,22 @@
+name: Publish Android 0.2.8-r14
+on:
+  push:
+    branches: [android]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Assemble and verify APK
+        run: |
+          python3 assemble.py
+          echo '8f7030f99736a5a1fdfafcbd05ac0d1fc5c8420ac8b2ce5a9b53edee24dca8c2  fog-station-0.2.8-r14-debug.apk' | sha256sum --check
+      - name: Publish verified APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.2.8-r14 --target "$GITHUB_SHA" --title '雾站值夜 0.2.8-r14 · Android 调试版' --notes 'Android 7.0+，ARM64 或 ARMv7。编写 Bot 无需安装。SHA-256 `8f7030f99736a5a1fdfafcbd05ac0d1fc5c8420ac8b2ce5a9b53edee24dca8c2`' fog-station-0.2.8-r14-debug.apk
