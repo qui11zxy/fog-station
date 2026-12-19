@@ -2,6 +2,12 @@
 
 让一个常驻程序扮演一名玩家，通过标准输入输出与裁判对战。适配游戏 0.2.8-r14，赛场 v3，协议 2。仅需 Python 3.11 标准库即可运行示例和本地裁判。
 
+## 安卓试玩
+
+[下载雾站值夜 0.2.8-r14 调试版 APK](https://github.com/qui11zxy/fog-station/releases/download/v0.2.8-r14/fog-station-0.2.8-r14-debug.apk) · [发布说明与 SHA-256 校验值](https://github.com/qui11zxy/fog-station/releases/tag/v0.2.8-r14)
+
+适用于 Android 7.0 及以上的 ARM64 或 ARMv7 设备。编写和测试 Bot 无需安装游戏。
+
 ## 开始对战
 
 在仓库根目录运行以下命令。第一条让三个示例 Bot 自动对战并投票，第二条检查运行环境和裁判逻辑。
