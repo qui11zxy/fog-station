@@ -2,6 +2,7 @@ name: Publish Android 0.2.8-r14
 on:
   push:
     branches: [android]
+    paths: ['parts/**', 'assemble.py', '.github/workflows/android-release.yml']
 permissions:
   contents: write
 jobs:
@@ -19,4 +20,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view v0.2.8-r14 >/dev/null 2>&1; then exit 0; fi
           gh release create v0.2.8-r14 --target "$GITHUB_SHA" --title '雾站值夜 0.2.8-r14 · Android 调试版' --notes 'Android 7.0+，ARM64 或 ARMv7。编写 Bot 无需安装。SHA-256 `8f7030f99736a5a1fdfafcbd05ac0d1fc5c8420ac8b2ce5a9b53edee24dca8c2`' fog-station-0.2.8-r14-debug.apk
